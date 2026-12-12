@@ -2,22 +2,37 @@
 const mapContainer = document.getElementById("map-container")
 const mapArea = document.getElementById("map-area")
 
-let mapTargetOffsetX = mapContainer.offsetLeft
-let mapTargetOffsetY = mapContainer.offsetTop
+let initialScreenCenterX = 0
+let initialScreenCenterY = 0
 
-let mapOffsetX = mapTargetOffsetX
-let mapOffsetY = mapTargetOffsetY
+let mapTargetOffsetX = 0
+let mapTargetOffsetY = 0
+
+let mapOffsetX = 0
+let mapOffsetY = 0
 
 let mapStartDragMouseX = 0
 let mapStartDragMouseY = 0
 
-let mapStartDragOffsetX = mapTargetOffsetX
-let mapStartDragOffsetY = mapTargetOffsetY
+let mapStartDragOffsetX = 0
+let mapStartDragOffsetY = 0
 
 let mapIsDragging= false
 
 let mapTargetScale = 1.0
 let mapScale = mapTargetScale
+
+function initializeState() {
+    const mapScreenRect = mapContainer.getBoundingClientRect()
+
+    const mapScreenCenterX = mapScreenRect.left + 0.5*mapScreenRect.width
+    const mapScreenCenterY = mapScreenRect.top + 0.5*mapScreenRect.height
+
+    initialScreenCenterX = mapScreenCenterX
+    initialScreenCenterY = mapScreenCenterY
+}
+
+initializeState()
 
 mapArea.addEventListener("mousedown", function(event) {
     mapIsDragging = true
@@ -44,10 +59,26 @@ mapArea.addEventListener("wheel", function(event) {
     event.preventDefault()
 
     if (event.deltaY != 0) {
-        delta = event.deltaY / Math.abs(event.deltaY)
+        let delta = event.deltaY / Math.abs(event.deltaY)
 
-        mapTargetScale += delta * -0.01*Math.exp(mapTargetScale)
-        mapTargetScale = Math.min(Math.max(mapTargetScale, 0.1), 4)
+        delta = Math.max(-1, Math.min(1, delta))
+
+        const zoomFactor = (1.0 - 0.1*delta)
+        const lastTargetScale = mapTargetScale
+
+        mapTargetScale *= zoomFactor
+        mapTargetScale = Math.min(Math.max(mapTargetScale, 0.5), 2)
+
+        const scaleChange = mapTargetScale - lastTargetScale
+
+        const mapScreenCenterX = initialScreenCenterX + mapTargetOffsetX
+        const mapScreenCenterY = initialScreenCenterY + mapTargetOffsetY
+
+        const mouseRelativeX = event.clientX - mapScreenCenterX
+        const mouseRelativeY = event.clientY - mapScreenCenterY
+
+        mapTargetOffsetX -= mouseRelativeX * scaleChange
+        mapTargetOffsetY -= mouseRelativeY * scaleChange
 
         requestAnimationFrame(updateAnimations)
     }
@@ -101,4 +132,6 @@ function updateAnimations(timestamp) {
         requestAnimationFrame(updateAnimations)
     }
 }
+
+requestAnimationFrame(updateAnimations)
 
