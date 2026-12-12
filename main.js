@@ -17,7 +17,7 @@ let mapStartDragMouseY = 0
 let mapStartDragOffsetX = 0
 let mapStartDragOffsetY = 0
 
-let mapIsDragging= false
+let mapIsDragging = false
 
 let mapTargetScale = 1.0
 let mapScale = mapTargetScale
@@ -63,7 +63,7 @@ mapArea.addEventListener("wheel", function(event) {
 
         delta = Math.max(-1, Math.min(1, delta))
 
-        const zoomFactor = (1.0 - 0.1*delta)
+        const zoomFactor = (1.0 - 0.05*delta)
         const lastTargetScale = mapTargetScale
 
         mapTargetScale *= zoomFactor
@@ -98,15 +98,15 @@ function updateAnimations(timestamp) {
 
     // NOTE(Minh): Offsets
 
-    const offsetLerpPercent = 1 - Math.pow(0.005, timestep)
+    const offsetLerpPercent = 1 - Math.pow(Math.pow(0.5, timestep), 10.0)
     const deltaOffsetX = (mapTargetOffsetX - mapOffsetX) * offsetLerpPercent
     const deltaOffsetY = (mapTargetOffsetY - mapOffsetY) * offsetLerpPercent
 
     mapOffsetX += deltaOffsetX
     mapOffsetY += deltaOffsetY
 
-    shouldRequestMoreFrames |= (Math.abs(deltaOffsetX) > 0.001)
-    shouldRequestMoreFrames |= (Math.abs(deltaOffsetY) > 0.001)
+    shouldRequestMoreFrames |= (Math.abs(deltaOffsetX) > 0.0001)
+    shouldRequestMoreFrames |= (Math.abs(deltaOffsetY) > 0.0001)
 
     const transformString =
         'translate3d(' +
@@ -119,12 +119,12 @@ function updateAnimations(timestamp) {
 
     // NOTE(Minh): Scale
 
-    const scaleLerpPercent = 1 - Math.pow(0.0025, timestep)
+    const scaleLerpPercent = 1 - Math.pow(Math.pow(0.5, timestep), 8.0)
     const deltaScale = (mapTargetScale - mapScale) * scaleLerpPercent
 
     mapScale += deltaScale
 
-    shouldRequestMoreFrames |= (Math.abs(deltaScale) > 0.00001)
+    shouldRequestMoreFrames |= (Math.abs(deltaScale) > 0.0001)
 
     mapContainer.style["transform"] = transformString
 
