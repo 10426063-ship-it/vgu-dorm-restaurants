@@ -65,7 +65,7 @@ function updateAnimations(timestamp) {
     const timestep = 0.001 * (timestamp - start)
     start = timestamp
 
-    // NOTE(vak): Offsets
+    // NOTE(Minh): Offsets
 
     const offsetLerpPercent = 1 - Math.pow(0.005, timestep)
     const deltaOffsetX = (mapTargetOffsetX - mapOffsetX) * offsetLerpPercent
@@ -86,7 +86,7 @@ function updateAnimations(timestamp) {
         ' ' +
         'scale(' + mapScale + ')'
 
-    // NOTE(vak): Scale
+    // NOTE(Minh): Scale
 
     const scaleLerpPercent = 1 - Math.pow(0.0025, timestep)
     const deltaScale = (mapTargetScale - mapScale) * scaleLerpPercent
