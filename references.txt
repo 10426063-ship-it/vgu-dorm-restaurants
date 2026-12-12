@@ -1,0 +1,2 @@
+References:
+    + Framerate independent lerp: https://marcospereira.me/2023/11/15/frame-rate-independent-lerp/
