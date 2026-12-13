@@ -325,7 +325,7 @@ int main(int ArgCount, char* Args[])
             if (PID == 0)
                 ChildServerThread(AcceptedSocketFD);
 
-            printf("[Info]:  Forked PID=%u\n", PID);
+            printf("[\033[32mInfo\033[0m]:  Forked PID=%u\n", PID);
         }
     }
 
@@ -573,7 +573,7 @@ static void LogErrorAndExit(const char* Message)
 
 static void LogInfoRequest(http_request Request)
 {
-    printf("[Info]:  ");
+    printf("[\033[32mInfo\033[0m]:  ");
 
     switch (Request.Kind)
     {
