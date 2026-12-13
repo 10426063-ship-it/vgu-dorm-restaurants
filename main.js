@@ -120,11 +120,26 @@ const markers = [
         left: '23.75%',
         bottom: '69%',
     },
+    {
+        elementID: 'marker-chiu-chiu',
+        tooltipText: 'Chiu Chiu Coffee',
+        left: '24.15%',
+        bottom: '67.5%',
+    },
 ];
 
 markers.forEach(function(marker) {
-    const element = document.getElementById(marker.elementID)
-    const container = element.parentElement
+    const element = document.createElement('img')
+    const container = document.createElement('div')
+
+    container.className = 'marker-container'
+    container.appendChild(element)
+
+    element.className = 'marker-img'
+    element.draggable = false
+    element.src = 'marker.svg'
+
+    mapContainer.appendChild(container)
 
     container.style.left = marker.left
     container.style.bottom = marker.bottom
