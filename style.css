@@ -53,10 +53,8 @@
     user-select: none;
 }
 
-.marker-abo-container {
+.marker-container {
     position: absolute;
-    bottom: 65%;
-    left: 24.75%;
     background-color: #00000000;
 }
 
