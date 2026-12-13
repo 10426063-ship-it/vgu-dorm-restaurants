@@ -2,4 +2,5 @@ References:
     + Map SVG generator used: https://mapvg.com/
     + Framerate independent lerp: https://marcospereira.me/2023/11/15/frame-rate-independent-lerp/
     + Zoom in on a point Javscript: https://stackoverflow.com/questions/46647138/zoom-in-on-a-mousewheel-point-using-scale-and-translate
+    + Marker SVG image: https://www.svgrepo.com/svg/449823/map-marker
 
