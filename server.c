@@ -552,17 +552,17 @@ static void Send404HTTP(s32 AcceptedSocketFD)
 
 static void LogInfo(const char* Message)
 {
-    printf("[Info]:  %s\n", Message);
+    printf("[\033[32mInfo\033[0m]:  %s\n", Message);
 }
 
 static void LogWarn(const char* Message)
 {
-    printf("[Warn]:  %s\n", Message);
+    printf("[\033[33mWarn\033[0m]:  %s\n", Message);
 }
 
 static void LogError(const char* Message)
 {
-    printf("[Error]: %s\n", Message);
+    printf("[\033[31mError\033[0m]: %s\n", Message);
 }
 
 static void LogErrorAndExit(const char* Message)
