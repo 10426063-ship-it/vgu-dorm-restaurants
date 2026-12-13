@@ -39,7 +39,7 @@ function initializeState() {
     initialScreenCenterY = mapScreenCenterY
 }
 
-initializeState()
+document.addEventListener('DOMContentLoaded', initializeState)
 
 mapArea.addEventListener("mousedown", function(event) {
     mapIsDragging = true
