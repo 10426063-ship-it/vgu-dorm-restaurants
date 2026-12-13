@@ -1,9 +1,7 @@
 
 const mapContainer = document.getElementById("map-container")
 const mapArea = document.getElementById("map-area")
-
 const tooltip = document.getElementById("tooltip")
-const markerAbo = document.getElementById("marker-abo")
 
 ///////////////////////////////////////////////////////////
 // NOTE(Minh): Map
@@ -39,7 +37,7 @@ function initializeState() {
     initialScreenCenterY = mapScreenCenterY
 }
 
-document.addEventListener('DOMContentLoaded', initializeState)
+window.addEventListener('load', initializeState)
 
 mapArea.addEventListener("mousedown", function(event) {
     mapIsDragging = true
