@@ -241,6 +241,10 @@ static void ChildServerThread(s32 AcceptedSocketFD)
             {
                 ResponseSent = SendGetResponseFileHTTP(AcceptedSocketFD, "./marker.svg");
             }
+            else if (StringIsEqual(Request.Path, StrLit("/food.svg")))
+            {
+                ResponseSent = SendGetResponseFileHTTP(AcceptedSocketFD, "./food.svg");
+            }
             else if (StringIsEqual(Request.Path, StrLit("/dorm_map.svg")))
             {
                 ResponseSent = SendGetResponseFileHTTP(AcceptedSocketFD, "./dorm_map.svg");

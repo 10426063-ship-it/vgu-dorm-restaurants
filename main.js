@@ -104,9 +104,14 @@ let tooltipY = 0
 
 const markers = [
     {
-        tooltipText: 'Ăn vặt ABO',
+        tooltipText: 'ABO - Cà Phê, Trà Sữa',
         left: '24.75%',
         bottom: '65%',
+    },
+    {
+        tooltipText: 'Ăn Vặt ABO',
+        left: '24.5%',
+        bottom: '66.25%',
     },
     {
         tooltipText: 'Kebab',
@@ -148,6 +153,36 @@ const markers = [
         left: '46.5%',
         bottom: '62%',
     },
+    {
+        tooltipText: 'IVan Coffee & Tea',
+        left: '19%',
+        bottom: '71.5%',
+    },
+    {
+        tooltipText: 'Ngọc Hân Cafe & Food',
+        left: '18.25%',
+        bottom: '61.75%',
+    },
+    {
+        tooltipText: 'Cơm Tấm Bún Thịt Nướng',
+        left: '27.75%',
+        bottom: '52.25%',
+    },
+    {
+        tooltipText: 'Cơm Sinh Viên',
+        left: '28.25%',
+        bottom: '50.25%',
+    },
+    {
+        tooltipText: 'Bếp Steak',
+        left: '29.75%',
+        bottom: '44%',
+    },
+    {
+        tooltipText: 'Cafe Tuấn Kiệt',
+        left: '13.5%',
+        bottom: '59.25%',
+    },
 ];
 
 markers.forEach(function(marker) {
@@ -167,16 +202,26 @@ markers.forEach(function(marker) {
     container.style.bottom = marker.bottom
 
     element.addEventListener("mouseenter", function(event) {
-        tooltip.textContent = marker.tooltipText;
-        tooltip.style.backgroundColor = '#80808080';
-        tooltip.style.color = '#ffffffff';
+        tooltip.textContent = '';
+
+        const svgContainer = document.createElement('img')
+        svgContainer.className = 'tooltip-symbol';
+        svgContainer.draggable = false
+        svgContainer.src = 'food.svg';
+
+        const textContainer = document.createElement('div')
+        textContainer.textContent = marker.tooltipText;
+
+        tooltip.appendChild(svgContainer)
+        tooltip.appendChild(textContainer)
+
+        tooltip.style.opacity = '1.0';
 
         requestAnimationFrame(updateAnimations)
     })
 
     element.addEventListener("mouseleave", function(event) {
-        tooltip.style.backgroundColor = '#00000000';
-        tooltip.style.color = '#00000000';
+        tooltip.style.opacity = '0.0';
     })
 })
 

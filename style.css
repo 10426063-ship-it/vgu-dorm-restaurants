@@ -27,20 +27,20 @@
 .vgu-dorm-1-marker {
     position: absolute;
     color: #101018;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: bold;
-    bottom: 67.75%;
-    left: 37.75%;
+    bottom: 68%;
+    left: 38%;
     user-select: none;
 }
 
 .vgu-dorm-2-marker {
     position: absolute;
     color: #101018;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: bold;
     bottom: 52.25%;
-    left: 42%;
+    left: 42.25%;
     user-select: none;
 }
 
@@ -61,7 +61,7 @@
 
 .marker-img {
     width: auto;
-    height: 24px;
+    height: 16px;
     user-select: none;
     transition: transform 0.5s, filter 0.5s;
     transform: scale(1.0);
@@ -74,17 +74,27 @@
 }
 
 .tooltip {
+    display: flex;
+    flex-direction: row;
     position: absolute;
-    padding: 6px;
+    padding: 5px;
     border-radius: 8px;
     font-family: Garamond;
     font-size: 10px;
-    background-color: #00000000;
-    color: #00000000;
+    background-color: #80808080;
+    color: #ffffffff;
+    opacity: 0.0;
     transform: translate3d(0px, 0px, 0px);
-    transition: background-color 0.5s, color 0.5s;
+    transition: background-color 0.5s, color 0.5s, opacity 0.5s;
     pointer-events: none;
     user-select: none;
     z-index: 2;
+}
+
+.tooltip-symbol {
+    width: auto;
+    height: 14px;
+    filter: invert(1);
+    margin: 0px 5px;
 }
 
