@@ -2,6 +2,13 @@
 const mapContainer = document.getElementById("map-container")
 const mapArea = document.getElementById("map-area")
 
+const tooltip = document.getElementById("tooltip")
+const markerAbo = document.getElementById("marker-abo")
+
+///////////////////////////////////////////////////////////
+// NOTE(Minh): Map
+///////////////////////////////////////////////////////////
+
 let initialScreenCenterX = 0
 let initialScreenCenterY = 0
 
@@ -84,6 +91,41 @@ mapArea.addEventListener("wheel", function(event) {
     }
 })
 
+///////////////////////////////////////////////////////////
+// NOTE(Minh): Marker and tooltip
+///////////////////////////////////////////////////////////
+
+let tooltipTargetX = 0
+let tooltipTargetY = 0
+
+let tooltipX = 0
+let tooltipY = 0
+
+markerAbo.addEventListener("mouseenter", function(event) {
+    tooltip.textContent = 'Ăn vặt ABO';
+    tooltip.style.backgroundColor = '#80808080';
+    tooltip.style.color = '#ffffffff';
+
+    requestAnimationFrame(updateAnimations)
+})
+
+markerAbo.addEventListener("mouseleave", function(event) {
+    tooltip.style.backgroundColor = '#00000000';
+    tooltip.style.color = '#00000000';
+})
+
+///////////////////////////////////////////////////////////
+// NOTE(Minh): Per-frame animation update
+///////////////////////////////////////////////////////////
+
+let mouseX = 0
+let mouseY = 0
+
+document.addEventListener('mousemove', function(event) {
+    mouseX = event.clientX
+    mouseY = event.clientY
+})
+
 let start;
 
 function updateAnimations(timestamp) {
@@ -96,37 +138,80 @@ function updateAnimations(timestamp) {
     const timestep = 0.001 * (timestamp - start)
     start = timestamp
 
-    // NOTE(Minh): Offsets
+    // ==========================================
+    // NOTE(Minh): Map related
+    // ==========================================
+    {
+        // NOTE(Minh): Offsets
 
-    const offsetLerpPercent = 1 - Math.pow(Math.pow(0.5, timestep), 10.0)
-    const deltaOffsetX = (mapTargetOffsetX - mapOffsetX) * offsetLerpPercent
-    const deltaOffsetY = (mapTargetOffsetY - mapOffsetY) * offsetLerpPercent
+        const offsetLerpPercent = 1 - Math.pow(Math.pow(0.5, timestep), 10.0)
+        const deltaOffsetX = (mapTargetOffsetX - mapOffsetX) * offsetLerpPercent
+        const deltaOffsetY = (mapTargetOffsetY - mapOffsetY) * offsetLerpPercent
 
-    mapOffsetX += deltaOffsetX
-    mapOffsetY += deltaOffsetY
+        mapOffsetX += deltaOffsetX
+        mapOffsetY += deltaOffsetY
 
-    shouldRequestMoreFrames |= (Math.abs(deltaOffsetX) > 0.0001)
-    shouldRequestMoreFrames |= (Math.abs(deltaOffsetY) > 0.0001)
+        shouldRequestMoreFrames |= (Math.abs(deltaOffsetX) > 0.0001)
+        shouldRequestMoreFrames |= (Math.abs(deltaOffsetY) > 0.0001)
 
-    const transformString =
-        'translate3d(' +
-            (mapOffsetX) + 'px,' +
-            (mapOffsetY) + 'px,' +
-            '0px' +
-        ')' +
-        ' ' +
-        'scale(' + mapScale + ')'
+        const transformString =
+            'translate3d(' +
+                (mapOffsetX) + 'px,' +
+                (mapOffsetY) + 'px,' +
+                '0px' +
+            ')' +
+            ' ' +
+            'scale(' + mapScale + ')'
 
-    // NOTE(Minh): Scale
+        // NOTE(Minh): Scale
 
-    const scaleLerpPercent = 1 - Math.pow(Math.pow(0.5, timestep), 8.0)
-    const deltaScale = (mapTargetScale - mapScale) * scaleLerpPercent
+        const scaleLerpPercent = 1 - Math.pow(Math.pow(0.5, timestep), 8.0)
+        const deltaScale = (mapTargetScale - mapScale) * scaleLerpPercent
 
-    mapScale += deltaScale
+        mapScale += deltaScale
 
-    shouldRequestMoreFrames |= (Math.abs(deltaScale) > 0.0001)
+        shouldRequestMoreFrames |= (Math.abs(deltaScale) > 0.0001)
 
-    mapContainer.style["transform"] = transformString
+        mapContainer.style["transform"] = transformString
+    }
+
+    // ==========================================
+    // NOTE(Minh): Tooltip
+    // ==========================================
+    {
+        tooltipRect = tooltip.getBoundingClientRect()
+
+        const mapScreenCenterX = initialScreenCenterX + mapTargetOffsetX
+        const mapScreenCenterY = initialScreenCenterY + mapTargetOffsetY
+
+        const mouseRelativeX = mouseX - mapScreenCenterX
+        const mouseRelativeY = mouseY - mapScreenCenterY
+
+        const mouseLocalX = mouseRelativeX / mapScale + mapScreenCenterX
+        const mouseLocalY = mouseRelativeY / mapScale + mapScreenCenterY
+
+        tooltipTargetX = (mouseLocalX - mapOffsetX - 0.5*tooltipRect.width)
+        tooltipTargetY = (mouseLocalY - mapOffsetY - 1.0*tooltipRect.height)
+
+        const offsetLerpPercent = 1 - Math.pow(Math.pow(0.5, timestep), 10.0)
+        const deltaX = (tooltipTargetX - tooltipX) * offsetLerpPercent
+        const deltaY = (tooltipTargetY - tooltipY) * offsetLerpPercent
+
+        tooltipX += deltaX
+        tooltipY += deltaY
+
+        shouldRequestMoreFrames |= (Math.abs(deltaX) > 0.0001)
+        shouldRequestMoreFrames |= (Math.abs(deltaY) > 0.0001)
+
+        const transformString =
+            'translate3d(' +
+                (tooltipX) + 'px,' +
+                (tooltipY) + 'px,' +
+                '0px' +
+            ')';
+
+        tooltip.style["transform"] = transformString
+    }
 
     if (shouldRequestMoreFrames) {
         requestAnimationFrame(updateAnimations)

@@ -1,6 +1,6 @@
 
 .map-area {
-    background: #202028;
+    background: #f1f1ea;
     position: fixed;
     width: 100%;
     height: 100%;
@@ -13,6 +13,7 @@
 
 .map-container {
     position: absolute;
+    box-shadow: 0 30px 40px rgba(0,0,0,.1);
 }
 
 .map-img {
@@ -50,5 +51,39 @@
     bottom: 67%;
     left: 27%;
     user-select: none;
+}
+
+.marker-abo-container {
+    position: absolute;
+    bottom: 65%;
+    left: 24.75%;
+    background-color: #00000000;
+}
+
+.marker-img {
+    width: auto;
+    height: 24px;
+    user-select: none;
+    transition: transform 0.5s;
+    transform: scale(1.0);
+    transform-origin: center bottom;
+}
+
+.marker-img:hover {
+    transform: scale(1.2);
+}
+
+.tooltip {
+    position: absolute;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: #00000000;
+    color: #00000000;
+    transform: translate3d(0px, 0px, 0px);
+    transition: background-color 0.5s, color 0.5s;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
 }
 
