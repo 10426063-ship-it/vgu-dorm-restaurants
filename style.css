@@ -13,10 +13,11 @@
 
 .map-container {
     position: absolute;
-    box-shadow: 0 30px 40px rgba(0,0,0,.1);
+    box-shadow: 0 100px 100px rgba(0,0,0,.1);
 }
 
 .map-img {
+    background: #00000000
     height: 100rem;
     -moz-user-select: none;
     -webkit-user-select: none;
@@ -29,7 +30,7 @@
     font-size: 24px;
     font-weight: bold;
     bottom: 67.75%;
-    left: 38%;
+    left: 37.75%;
     user-select: none;
 }
 
@@ -39,7 +40,7 @@
     font-size: 24px;
     font-weight: bold;
     bottom: 52.25%;
-    left: 42.25%;
+    left: 42%;
     user-select: none;
 }
 
@@ -62,20 +63,22 @@
     width: auto;
     height: 24px;
     user-select: none;
-    transition: transform 0.5s;
+    transition: transform 0.5s, filter 0.5s;
     transform: scale(1.0);
     transform-origin: center bottom;
 }
 
 .marker-img:hover {
-    transform: scale(1.2);
+    transform: scale(1.35);
+    filter: brightness(1.25);
 }
 
 .tooltip {
     position: absolute;
-    padding: 8px;
+    padding: 6px;
     border-radius: 8px;
-    font-size: 12px;
+    font-family: Garamond;
+    font-size: 10px;
     background-color: #00000000;
     color: #00000000;
     transform: translate3d(0px, 0px, 0px);

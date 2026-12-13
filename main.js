@@ -101,30 +101,54 @@ let tooltipTargetY = 0
 let tooltipX = 0
 let tooltipY = 0
 
+// TODO(Minh): Write some kind of server that sends a json when we
+// fetch for markers or something...
+
 const markers = [
     {
-        elementID: 'marker-abo',
         tooltipText: 'Ăn vặt ABO',
         left: '24.75%',
         bottom: '65%',
     },
     {
-        elementID: 'marker-kebab',
         tooltipText: 'Kebab',
         left: '23%',
         bottom: '72%',
     },
     {
-        elementID: 'marker-oly',
         tooltipText: 'Bún bò Huế Oly',
         left: '23.75%',
         bottom: '69%',
     },
     {
-        elementID: 'marker-chiu-chiu',
         tooltipText: 'Chiu Chiu Coffee',
         left: '24.15%',
         bottom: '67.5%',
+    },
+    {
+        tooltipText: 'Cơm Tấm',
+        left: '25.75%',
+        bottom: '61%',
+    },
+    {
+        tooltipText: 'Cơm Gà Chiên',
+        left: '19%',
+        bottom: '58.65%',
+    },
+    {
+        tooltipText: 'Cơm Carry',
+        left: '14%',
+        bottom: '56.4%',
+    },
+    {
+        tooltipText: 'Takoyaki',
+        left: '26.2%',
+        bottom: '59%',
+    },
+    {
+        tooltipText: 'VGU Cafeteria',
+        left: '46.5%',
+        bottom: '62%',
     },
 ];
 
@@ -234,8 +258,8 @@ function updateAnimations(timestamp) {
         const mouseLocalX = mouseRelativeX / mapScale + mapScreenCenterX
         const mouseLocalY = mouseRelativeY / mapScale + mapScreenCenterY
 
-        tooltipTargetX = (mouseLocalX - mapOffsetX - 0.5 * tooltipRect.width / mapScale)
-        tooltipTargetY = (mouseLocalY - mapOffsetY - 1.2 * tooltipRect.height / mapScale)
+        tooltipTargetX = (mouseLocalX - mapOffsetX - 0.5  * tooltipRect.width / mapScale)
+        tooltipTargetY = (mouseLocalY - mapOffsetY - 1.75 * tooltipRect.height / mapScale)
 
         const offsetLerpPercent = 1 - Math.pow(Math.pow(0.5, timestep), 10.0)
         const deltaX = (tooltipTargetX - tooltipX) * offsetLerpPercent
