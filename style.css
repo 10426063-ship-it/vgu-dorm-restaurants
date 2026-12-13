@@ -9,6 +9,7 @@
     margin: 0;
     left: 0;
     top: 0;
+    cursor: grab;
 }
 
 .map-container {
@@ -60,17 +61,19 @@
 }
 
 .marker-img {
+    cursor: pointer;
     width: auto;
     height: 16px;
     user-select: none;
     transition: transform 0.5s, filter 0.5s;
     transform: scale(1.0);
     transform-origin: center bottom;
+    filter: brightness(1.0) drop-shadow(1px 1px 1px #888);
 }
 
 .marker-img:hover {
     transform: scale(1.35);
-    filter: brightness(1.25);
+    filter: brightness(1.35) drop-shadow(5px 5px 5px #222);
 }
 
 .tooltip {
@@ -79,8 +82,8 @@
     position: absolute;
     padding: 5px;
     border-radius: 8px;
-    font-family: Garamond;
     font-size: 10px;
+    font-weight: 500;
     background-color: #80808080;
     color: #ffffffff;
     opacity: 0.0;
@@ -89,12 +92,13 @@
     pointer-events: none;
     user-select: none;
     z-index: 2;
+    box-shadow: 0 30px 30px rgba(0,0,0,0.25);
 }
 
 .tooltip-symbol {
     width: auto;
     height: 14px;
     filter: invert(1);
-    margin: 0px 5px;
+    margin: 0px 6px;
 }
 

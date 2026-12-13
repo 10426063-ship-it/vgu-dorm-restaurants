@@ -40,6 +40,8 @@ function initializeState() {
 window.addEventListener('load', initializeState)
 
 mapArea.addEventListener("mousedown", function(event) {
+    mapArea.style.cursor = 'grabbing';
+
     mapIsDragging = true
     mapStartDragMouseX = event.clientX
     mapStartDragMouseY = event.clientY
@@ -48,6 +50,8 @@ mapArea.addEventListener("mousedown", function(event) {
 })
 
 mapArea.addEventListener("mouseup", function(event) {
+    mapArea.style.cursor = 'grab';
+
     mapIsDragging = false
 })
 
