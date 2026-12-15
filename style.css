@@ -102,3 +102,34 @@
     margin: 0px 6px;
 }
 
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    background: #f0f0f0;
+    color: #101018;
+    width: 25%;
+    height: 100%;
+    cursor: auto;
+    padding: 8px;
+    left: -50%;
+    top: 0;
+    z-index: 2;
+    transition: left 0.75s;
+    border-radius: 8px;
+}
+
+.sidebar-img {
+    width: auto;
+    height: 30%;
+    object-fit: contain;
+    user-select: none;
+}
+
+.sidebar-name {
+    margin: 16px;
+    padding: 10px;
+    font-family: sans-serif;
+    font-size: 24px;
+}
+

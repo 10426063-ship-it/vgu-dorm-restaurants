@@ -2,6 +2,7 @@
 const mapContainer = document.getElementById("map-container")
 const mapArea = document.getElementById("map-area")
 const tooltip = document.getElementById("tooltip")
+const sidebar = document.getElementById("sidebar")
 
 ///////////////////////////////////////////////////////////
 // NOTE(Minh): Map
@@ -94,7 +95,7 @@ mapArea.addEventListener("wheel", function(event) {
 })
 
 ///////////////////////////////////////////////////////////
-// NOTE(Minh): Marker and tooltip
+// NOTE(Minh): Marker, tooltip, and sidebar
 ///////////////////////////////////////////////////////////
 
 let tooltipTargetX = 0
@@ -102,6 +103,8 @@ let tooltipTargetY = 0
 
 let tooltipX = 0
 let tooltipY = 0
+
+let sidebarOpened = false
 
 // TODO(Minh): Write some kind of server that sends a json when we
 // fetch for markers or something...
@@ -227,6 +230,25 @@ markers.forEach(function(marker) {
     element.addEventListener("mouseleave", function(event) {
         tooltip.style.opacity = '0.0';
     })
+
+    element.addEventListener("click", function(event) {
+        if (!sidebarOpened) {
+            sidebar.style.left = '0%'
+        }
+
+        sidebarName = document.getElementById("sidebar-name")
+        sidebarName.textContent = marker.tooltipText
+
+        mapAreaRect = mapArea.getBoundingClientRect()
+
+        centerX = mapAreaRect.left + 0.5*mapAreaRect.width
+        centerY = mapAreaRect.top + 0.5*mapAreaRect.height
+
+        mapTargetOffsetX += centerX - event.clientX
+        mapTargetOffsetY += centerY - event.clientY
+
+        requestAnimationFrame(updateAnimations)
+    })
 })
 
 ///////////////////////////////////////////////////////////
@@ -296,8 +318,8 @@ function updateAnimations(timestamp) {
     {
         tooltipRect = tooltip.getBoundingClientRect()
 
-        const mapScreenCenterX = initialScreenCenterX + mapTargetOffsetX
-        const mapScreenCenterY = initialScreenCenterY + mapTargetOffsetY
+        const mapScreenCenterX = initialScreenCenterX + mapOffsetX
+        const mapScreenCenterY = initialScreenCenterY + mapOffsetY
 
         const mouseRelativeX = mouseX - mapScreenCenterX
         const mouseRelativeY = mouseY - mapScreenCenterY
