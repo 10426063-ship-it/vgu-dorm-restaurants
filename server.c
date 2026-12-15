@@ -148,6 +148,21 @@ static b32 StringIsEqual(string_utf8 StringA, string_utf8 StringB)
 
 }
 
+static string_utf8 ExtractFileName(string_utf8 FilePath)
+{
+    usize OnePastLastSlash = 0;
+
+    for (usize Index = 0; Index < FilePath.Size; Index++)
+    {
+        if (FilePath.Data[Index] == '/')
+            OnePastLastSlash = Index + 1;
+    }
+
+    string_utf8 Result = ViewString(FilePath, OnePastLastSlash, FilePath.Size);
+
+    return (Result);
+}
+
 // ========================================================
 // NOTE(Minh): HTTP Request Interface
 // ========================================================
@@ -237,17 +252,21 @@ static void ChildServerThread(s32 AcceptedSocketFD)
             {
                 ResponseSent = SendGetResponseFileHTTP(AcceptedSocketFD, "./style.css");
             }
-            else if (StringIsEqual(Request.Path, StrLit("/marker.svg")))
+            else if (StringStartsWith(Request.Path, StrLit("/res/")))
             {
-                ResponseSent = SendGetResponseFileHTTP(AcceptedSocketFD, "./marker.svg");
-            }
-            else if (StringIsEqual(Request.Path, StrLit("/food.svg")))
-            {
-                ResponseSent = SendGetResponseFileHTTP(AcceptedSocketFD, "./food.svg");
-            }
-            else if (StringIsEqual(Request.Path, StrLit("/dorm_map.svg")))
-            {
-                ResponseSent = SendGetResponseFileHTTP(AcceptedSocketFD, "./dorm_map.svg");
+                string_utf8 Path = StrLit("./res/");
+                string_utf8 FileName = ExtractFileName(Request.Path);
+
+                char FullPath[512] = {0};
+
+                if (Path.Size + FileName.Size + 1 <= sizeof(FullPath))
+                {
+                    memcpy(FullPath, Path.Data, Path.Size);
+                    memcpy(FullPath + Path.Size, FileName.Data, FileName.Size);
+                    FullPath[Path.Size + FileName.Size] = '\0';
+                }
+
+                ResponseSent = SendGetResponseFileHTTP(AcceptedSocketFD, FullPath);
             }
         }
 
@@ -459,7 +478,19 @@ static b32 SendGetResponseFileHTTP(s32 AcceptedSocketFD, const char* FilePath)
     struct stat StatBuffer = {0};
     s32 FileDescriptor = open(FilePath, O_RDONLY);
 
-    fstat(FileDescriptor, &StatBuffer);
+    if (FileDescriptor < 0)
+    {
+        close(FileDescriptor);
+        return (false);
+    }
+
+    s32 StatResult = fstat(FileDescriptor, &StatBuffer);
+
+    if (StatResult != 0)
+    {
+        close(FileDescriptor);
+        return (false);
+    }
 
     s32 TotalSize = StatBuffer.st_size;
     s32 BlockSize = StatBuffer.st_blksize;
@@ -488,6 +519,16 @@ static b32 SendGetResponseFileHTTP(s32 AcceptedSocketFD, const char* FilePath)
             ContentType = StrLit("text/javascript");
         else if (StringEndsWith(Path, StrLit(".svg")))
             ContentType = StrLit("image/svg+xml");
+        else if (StringEndsWith(Path, StrLit(".jpg")))
+            ContentType = StrLit("image/jpeg");
+        else if (StringEndsWith(Path, StrLit(".png")))
+            ContentType = StrLit("image/png");
+        else if (StringEndsWith(Path, StrLit(".webp")))
+            ContentType = StrLit("image/webp");
+        else if (StringEndsWith(Path, StrLit(".avif")))
+            ContentType = StrLit("image/avif");
+        else if (StringEndsWith(Path, StrLit(".gif")))
+            ContentType = StrLit("image/gif");
 
         // TODO(Minh): Don't send the response if something bad happened...
 

@@ -126,6 +126,11 @@ const markers = [
         bottom: '72%',
     },
     {
+        tooltipText: 'Bánh Canh - Bún Riêu - Nước',
+        left: '23.25%',
+        bottom: '70.75%',
+    },
+    {
         tooltipText: 'Bún bò Huế Oly',
         left: '23.75%',
         bottom: '69%',
@@ -201,7 +206,7 @@ markers.forEach(function(marker) {
 
     element.className = 'marker-img'
     element.draggable = false
-    element.src = 'marker.svg'
+    element.src = 'res/marker.svg'
 
     mapContainer.appendChild(container)
 
@@ -214,7 +219,7 @@ markers.forEach(function(marker) {
         const svgContainer = document.createElement('img')
         svgContainer.className = 'tooltip-symbol';
         svgContainer.draggable = false
-        svgContainer.src = 'food.svg';
+        svgContainer.src = 'res/food.svg';
 
         const textContainer = document.createElement('div')
         textContainer.textContent = marker.tooltipText;
