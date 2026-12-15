@@ -3,6 +3,7 @@ const mapContainer = document.getElementById("map-container")
 const mapArea = document.getElementById("map-area")
 const tooltip = document.getElementById("tooltip")
 const sidebar = document.getElementById("sidebar")
+const sidebarClose = document.getElementById("sidebar-close")
 
 ///////////////////////////////////////////////////////////
 // NOTE(Minh): Map
@@ -112,86 +113,119 @@ let sidebarOpened = false
 const markers = [
     {
         tooltipText: 'ABO - Cà Phê, Trà Sữa',
+        thumbnailSrc: 'res/thumbnails/cafe_abo.jpg',
         left: '24.75%',
         bottom: '65%',
     },
+
     {
         tooltipText: 'Ăn Vặt ABO',
+        thumbnailSrc: 'res/thumbnails/an_vat_abo.jpg',
         left: '24.5%',
         bottom: '66.25%',
     },
+
     {
         tooltipText: 'Kebab',
+        thumbnailSrc: 'res/thumbnails/placeholder.jpg',
         left: '23%',
         bottom: '72%',
     },
+
     {
         tooltipText: 'Bánh Canh - Bún Riêu - Nước',
+        thumbnailSrc: 'res/thumbnails/bun_rieu.jpg',
         left: '23.25%',
         bottom: '70.75%',
     },
+
     {
         tooltipText: 'Bún bò Huế Oly',
+        thumbnailSrc: 'res/thumbnails/bun_bo_hue.jpg',
         left: '23.75%',
         bottom: '69%',
     },
+
     {
         tooltipText: 'Chiu Chiu Coffee',
+        thumbnailSrc: 'res/thumbnails/chiu_chiu.jpg',
         left: '24.15%',
         bottom: '67.5%',
     },
+
     {
         tooltipText: 'Cơm Tấm',
+        thumbnailSrc: 'res/thumbnails/placeholder.jpg',
         left: '25.75%',
         bottom: '61%',
     },
+
     {
         tooltipText: 'Cơm Gà Chiên',
+        thumbnailSrc: 'res/thumbnails/com_ga_chien.jpg',
         left: '19%',
         bottom: '58.65%',
     },
+
     {
         tooltipText: 'Cơm Carry',
+        thumbnailSrc: 'res/thumbnails/yum_house.jpg',
         left: '14%',
         bottom: '56.4%',
     },
+
     {
         tooltipText: 'Takoyaki',
+        thumbnailSrc: 'res/thumbnails/placeholder.jpg',
         left: '26.2%',
         bottom: '59%',
     },
+
     {
-        tooltipText: 'VGU Cafeteria',
+        tooltipText: 'VGU Canteen',
+        thumbnailSrc: 'res/thumbnails/vgu_canteen.jpg',
         left: '46.5%',
         bottom: '62%',
     },
+
     {
         tooltipText: 'IVan Coffee & Tea',
+        thumbnailSrc: 'res/thumbnails/placeholder.jpg',
         left: '19%',
         bottom: '71.5%',
     },
+
     {
         tooltipText: 'Ngọc Hân Cafe & Food',
+        thumbnailSrc: 'res/thumbnails/placeholder.jpg',
         left: '18.25%',
         bottom: '61.75%',
     },
+
     {
         tooltipText: 'Cơm Tấm Bún Thịt Nướng',
+        thumbnailSrc: 'res/thumbnails/placeholder.jpg',
         left: '27.75%',
         bottom: '52.25%',
     },
+
     {
         tooltipText: 'Cơm Sinh Viên',
+        thumbnailSrc: 'res/thumbnails/placeholder.jpg',
         left: '28.25%',
         bottom: '50.25%',
     },
+
     {
         tooltipText: 'Bếp Steak',
+        thumbnailSrc: 'res/thumbnails/bep_steak.jpg',
         left: '29.75%',
         bottom: '44%',
     },
+
     {
         tooltipText: 'Cafe Tuấn Kiệt',
+        thumbnailSrc: 'res/thumbnails/placeholder.jpg',
         left: '13.5%',
         bottom: '59.25%',
     },
@@ -238,11 +272,15 @@ markers.forEach(function(marker) {
 
     element.addEventListener("click", function(event) {
         if (!sidebarOpened) {
-            sidebar.style.left = '0%'
+            sidebar.style.left = '1.25%'
+            sidebarOpened = true
         }
 
         sidebarName = document.getElementById("sidebar-name")
         sidebarName.textContent = marker.tooltipText
+
+        sidebarImg = document.getElementById("sidebar-img")
+        sidebarImg.src = marker.thumbnailSrc
 
         mapAreaRect = mapArea.getBoundingClientRect()
 
@@ -254,6 +292,14 @@ markers.forEach(function(marker) {
 
         requestAnimationFrame(updateAnimations)
     })
+})
+
+sidebarClose.addEventListener('click', function(event) {
+    if (sidebarOpened) {
+        sidebar.style.left = '-50%'
+    }
+
+    sidebarOpened = false
 })
 
 ///////////////////////////////////////////////////////////

@@ -255,15 +255,15 @@ static void ChildServerThread(s32 AcceptedSocketFD)
             else if (StringStartsWith(Request.Path, StrLit("/res/")))
             {
                 string_utf8 Path = StrLit("./res/");
-                string_utf8 FileName = ExtractFileName(Request.Path);
+                string_utf8 InsideRes = ViewString(Request.Path, 5, Request.Path.Size);
 
                 char FullPath[512] = {0};
 
-                if (Path.Size + FileName.Size + 1 <= sizeof(FullPath))
+                if (Path.Size + InsideRes.Size + 1 <= sizeof(FullPath))
                 {
                     memcpy(FullPath, Path.Data, Path.Size);
-                    memcpy(FullPath + Path.Size, FileName.Data, FileName.Size);
-                    FullPath[Path.Size + FileName.Size] = '\0';
+                    memcpy(FullPath + Path.Size, InsideRes.Data, InsideRes.Size);
+                    FullPath[Path.Size + InsideRes.Size] = '\0';
                 }
 
                 ResponseSent = SendGetResponseFileHTTP(AcceptedSocketFD, FullPath);

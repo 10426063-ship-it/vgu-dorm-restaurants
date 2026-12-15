@@ -65,7 +65,7 @@
     width: auto;
     height: 16px;
     user-select: none;
-    transition: transform 0.5s, filter 0.5s;
+    transition: transform 0.5s, filter 0.5s, scale 0.5s;
     transform: scale(1.0);
     transform-origin: center bottom;
     filter: brightness(1.0) drop-shadow(1px 1px 1px #888);
@@ -83,7 +83,7 @@
     padding: 5px;
     border-radius: 8px;
     font-size: 10px;
-    font-weight: 500;
+    font-weight: 600;
     background-color: #80808080;
     color: #ffffffff;
     opacity: 0.0;
@@ -107,29 +107,89 @@
     flex-direction: column;
     position: fixed;
     background: #f0f0f0;
-    color: #101018;
+    color: #101010;
     width: 25%;
-    height: 100%;
+    height: 95%;
     cursor: auto;
-    padding: 8px;
+    padding: 16px;
     left: -50%;
-    top: 0;
+    top: 1.25%;
     z-index: 2;
-    transition: left 0.75s;
-    border-radius: 8px;
+    transition: filter 0.5s, left 1.0s;
+    border-radius: 16px;
+    filter: drop-shadow(2px 2px 2px #888);
+}
+
+.sidebar:hover {
+    filter: drop-shadow(4px 4px 4px #444);
+}
+
+.sidebar-close {
+    position: fixed;
+    left: 105%;
+    top: 0%;
+    height: 64px;
+    object-fit: contain;
+    user-select: none;
+    transition: transform 0.5s, filter 0.5s;
+    transform: scale(1.0);
+    filter: drop-shadow(0px 0px 0px #000);
+}
+
+.sidebar-close:hover {
+    transform: scale(1.25);
+    cursor: pointer;
+    filter: drop-shadow(0px 0px 0px #000);
 }
 
 .sidebar-img {
-    width: auto;
+    width: 100%;
     height: 30%;
     object-fit: contain;
     user-select: none;
+    transition: transform 0.5s, filter 0.5s;
+    transform: scale(1.0);
+    filter: drop-shadow(1px 1px 1px #888);
+}
+
+.sidebar-img:hover {
+    transform: scale(1.025);
+    filter: drop-shadow(4px 4px 4px #222);
 }
 
 .sidebar-name {
-    margin: 16px;
+    margin: 24px;
     padding: 10px;
     font-family: sans-serif;
-    font-size: 24px;
+    font-weight: 700;
+    font-size: 22px;
+}
+
+.sidebar-tab-container {
+    margin: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.sidebar-tab {
+    text-align: center;
+    font-family: sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    flex-grow: 1;
+    margin: 10px;
+    padding: 14px;
+    user-select: none;
+    transition: background 0.5s, transform 0.5s;
+    transform: scale(1.0);
+    background: #f0f0f0;
+}
+
+.sidebar-tab:hover {
+    background: #ffffff;
+    transform: scale(1.25);
+    cursor: pointer;
 }
 
