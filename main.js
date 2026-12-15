@@ -114,6 +114,7 @@ const markers = [
     {
         tooltipText: 'ABO - Cà Phê, Trà Sữa',
         thumbnailSrc: 'res/thumbnails/cafe_abo.jpg',
+        dormDistanceMeters: 130,
         left: '24.75%',
         bottom: '65%',
     },
@@ -121,6 +122,7 @@ const markers = [
     {
         tooltipText: 'Ăn Vặt ABO',
         thumbnailSrc: 'res/thumbnails/an_vat_abo.jpg',
+        dormDistanceMeters: 134,
         left: '24.5%',
         bottom: '66.25%',
     },
@@ -128,6 +130,7 @@ const markers = [
     {
         tooltipText: 'Kebab',
         thumbnailSrc: 'res/thumbnails/placeholder.jpg',
+        dormDistanceMeters: 198,
         left: '23%',
         bottom: '72%',
     },
@@ -135,6 +138,7 @@ const markers = [
     {
         tooltipText: 'Bánh Canh - Bún Riêu - Nước',
         thumbnailSrc: 'res/thumbnails/bun_rieu.jpg',
+        dormDistanceMeters: 193,
         left: '23.25%',
         bottom: '70.75%',
     },
@@ -142,6 +146,7 @@ const markers = [
     {
         tooltipText: 'Bún bò Huế Oly',
         thumbnailSrc: 'res/thumbnails/bun_bo_hue.jpg',
+        dormDistanceMeters: 165,
         left: '23.75%',
         bottom: '69%',
     },
@@ -149,6 +154,7 @@ const markers = [
     {
         tooltipText: 'Chiu Chiu Coffee',
         thumbnailSrc: 'res/thumbnails/chiu_chiu.jpg',
+        dormDistanceMeters: 159,
         left: '24.15%',
         bottom: '67.5%',
     },
@@ -156,6 +162,7 @@ const markers = [
     {
         tooltipText: 'Cơm Tấm',
         thumbnailSrc: 'res/thumbnails/placeholder.jpg',
+        dormDistanceMeters: 163,
         left: '25.75%',
         bottom: '61%',
     },
@@ -163,6 +170,7 @@ const markers = [
     {
         tooltipText: 'Cơm Gà Chiên',
         thumbnailSrc: 'res/thumbnails/com_ga_chien.jpg',
+        dormDistanceMeters: 263,
         left: '19%',
         bottom: '58.65%',
     },
@@ -170,6 +178,7 @@ const markers = [
     {
         tooltipText: 'Cơm Carry',
         thumbnailSrc: 'res/thumbnails/yum_house.jpg',
+        dormDistanceMeters: 297,
         left: '14%',
         bottom: '56.4%',
     },
@@ -177,6 +186,7 @@ const markers = [
     {
         tooltipText: 'Takoyaki',
         thumbnailSrc: 'res/thumbnails/placeholder.jpg',
+        dormDistanceMeters: 176,
         left: '26.2%',
         bottom: '59%',
     },
@@ -184,6 +194,7 @@ const markers = [
     {
         tooltipText: 'VGU Canteen',
         thumbnailSrc: 'res/thumbnails/vgu_canteen.jpg',
+        dormDistanceMeters: 84,
         left: '46.5%',
         bottom: '62%',
     },
@@ -191,6 +202,7 @@ const markers = [
     {
         tooltipText: 'IVan Coffee & Tea',
         thumbnailSrc: 'res/thumbnails/placeholder.jpg',
+        dormDistanceMeters: 268,
         left: '19%',
         bottom: '71.5%',
     },
@@ -198,6 +210,7 @@ const markers = [
     {
         tooltipText: 'Ngọc Hân Cafe & Food',
         thumbnailSrc: 'res/thumbnails/placeholder.jpg',
+        dormDistanceMeters: 267,
         left: '18.25%',
         bottom: '61.75%',
     },
@@ -205,6 +218,7 @@ const markers = [
     {
         tooltipText: 'Cơm Tấm Bún Thịt Nướng',
         thumbnailSrc: 'res/thumbnails/placeholder.jpg',
+        dormDistanceMeters: 302,
         left: '27.75%',
         bottom: '52.25%',
     },
@@ -212,6 +226,7 @@ const markers = [
     {
         tooltipText: 'Cơm Sinh Viên',
         thumbnailSrc: 'res/thumbnails/placeholder.jpg',
+        dormDistanceMeters: 312,
         left: '28.25%',
         bottom: '50.25%',
     },
@@ -219,12 +234,14 @@ const markers = [
     {
         tooltipText: 'Bếp Steak',
         thumbnailSrc: 'res/thumbnails/bep_steak.jpg',
+        dormDistanceMeters: 354,
         left: '29.75%',
         bottom: '44%',
     },
 
     {
         tooltipText: 'Cafe Tuấn Kiệt',
+        dormDistanceMeters: 289,
         thumbnailSrc: 'res/thumbnails/placeholder.jpg',
         left: '13.5%',
         bottom: '59.25%',
@@ -278,6 +295,9 @@ markers.forEach(function(marker) {
 
         sidebarName = document.getElementById("sidebar-name")
         sidebarName.textContent = marker.tooltipText
+
+        sidebarDist = document.getElementById("sidebar-dist")
+        sidebarDist.textContent = '~ ' + marker.dormDistanceMeters + 'm'
 
         sidebarImg = document.getElementById("sidebar-img")
         sidebarImg.src = marker.thumbnailSrc

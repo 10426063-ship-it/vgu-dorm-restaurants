@@ -143,13 +143,13 @@
 }
 
 .sidebar-img {
-    width: 100%;
-    height: 30%;
-    object-fit: contain;
+    height: auto;
+    max-width: 100%;
     user-select: none;
     transition: transform 0.5s, filter 0.5s;
     transform: scale(1.0);
     filter: drop-shadow(1px 1px 1px #888);
+    border-radius: 12.5%;
 }
 
 .sidebar-img:hover {
@@ -157,12 +157,23 @@
     filter: drop-shadow(4px 4px 4px #222);
 }
 
+.sidebar-title {
+    padding: 32px;
+}
+
 .sidebar-name {
-    margin: 24px;
-    padding: 10px;
+    left: 32px;
     font-family: sans-serif;
     font-weight: 700;
     font-size: 22px;
+}
+
+.sidebar-dist {
+    left: 32px;
+    font-family: sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    color: #808085;
 }
 
 .sidebar-tab-container {
