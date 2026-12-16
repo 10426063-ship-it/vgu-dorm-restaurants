@@ -614,24 +614,23 @@ static void LogErrorAndExit(const char* Message)
 
 static void LogInfoRequest(http_request Request)
 {
-    printf("[\033[32mInfo\033[0m]:  ");
 
     switch (Request.Kind)
     {
         default:
         {
-            printf("Unknown/unhandled HTTP request.");
+            LogWarn("Unknown/unhandled HTTP request.");
         } break;
 
         case HTTP_REQUEST_KIND_GET:
         {
+            printf("[\033[32mInfo\033[0m]:  ");
             printf("GET Request Path='%.*s', Version='%.*s'",
                 Request.Path.Size, Request.Path.Data,
                 Request.VersionOfHTTP.Size, Request.VersionOfHTTP.Data
             );
+            printf("\n");
         } break;
     }
-
-    printf("\n");
 }
 

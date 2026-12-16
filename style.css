@@ -1,4 +1,8 @@
 
+body {
+    font-family: sans-serif;
+}
+
 .map-area {
     background: #f1f1ea;
     position: fixed;
@@ -65,7 +69,7 @@
     width: auto;
     height: 16px;
     user-select: none;
-    transition: transform 0.5s, filter 0.5s, scale 0.5s;
+    transition: transform 0.4s, filter 0.4s, scale 0.4s;
     transform: scale(1.0);
     transform-origin: center bottom;
     filter: brightness(1.0) drop-shadow(1px 1px 1px #888);
@@ -84,11 +88,11 @@
     border-radius: 8px;
     font-size: 10px;
     font-weight: 600;
-    background-color: #80808080;
+    background-color: #808080e0;
     color: #ffffffff;
     opacity: 0.0;
     transform: translate3d(0px, 0px, 0px);
-    transition: background-color 0.5s, color 0.5s, opacity 0.5s;
+    transition: background-color 0.4s, color 0.4s, opacity 0.4s;
     pointer-events: none;
     user-select: none;
     z-index: 2;
@@ -106,17 +110,17 @@
     display: flex;
     flex-direction: column;
     position: fixed;
-    background: #f0f0f0;
+    background: #e8e8e8;
     color: #101010;
-    width: 25%;
+    width: 27.5%;
     height: 95%;
     cursor: auto;
     padding: 16px;
     left: -50%;
     top: 1.25%;
     z-index: 2;
-    transition: filter 0.5s, left 1.0s;
-    border-radius: 16px;
+    transition: filter 0.4s, left 0.5s;
+    border-radius: 32px;
     filter: drop-shadow(2px 2px 2px #888);
 }
 
@@ -125,21 +129,37 @@
 }
 
 .sidebar-close {
-    position: fixed;
+    position: absolute;
     left: 105%;
     top: 0%;
     height: 64px;
     object-fit: contain;
     user-select: none;
-    transition: transform 0.5s, filter 0.5s;
+    transition: transform 0.2s, filter 0.4s;
     transform: scale(1.0);
-    filter: drop-shadow(0px 0px 0px #000);
 }
 
 .sidebar-close:hover {
-    transform: scale(1.25);
+    transform: scale(1.15);
     cursor: pointer;
-    filter: drop-shadow(0px 0px 0px #000);
+}
+
+.sidebar-close:active {
+    transform: scale(1.25);
+    filter: brightness(2.0);
+    cursor: pointer;
+}
+
+.sidebar-container {
+    padding: 16px;
+    overflow-y: scroll;
+}
+
+.sidebar-img-container {
+    display: flex;
+    margin: 16px;
+    justify-content: center;
+    align-items: center;
 }
 
 .sidebar-img {
@@ -149,12 +169,12 @@
     transition: transform 0.5s, filter 0.5s;
     transform: scale(1.0);
     filter: drop-shadow(1px 1px 1px #888);
-    border-radius: 12.5%;
+    border-radius: 5%;
 }
 
 .sidebar-img:hover {
-    transform: scale(1.025);
-    filter: drop-shadow(4px 4px 4px #222);
+    transform: scale(1.02);
+    filter: drop-shadow(2px 2px 2px #222);
 }
 
 .sidebar-title {
@@ -163,14 +183,12 @@
 
 .sidebar-name {
     left: 32px;
-    font-family: sans-serif;
     font-weight: 700;
     font-size: 22px;
 }
 
 .sidebar-dist {
     left: 32px;
-    font-family: sans-serif;
     font-weight: 500;
     font-size: 18px;
     color: #808085;
@@ -186,21 +204,33 @@
 
 .sidebar-tab {
     text-align: center;
-    font-family: sans-serif;
     font-weight: 500;
     font-size: 18px;
     flex-grow: 1;
     margin: 10px;
     padding: 14px;
     user-select: none;
-    transition: background 0.5s, transform 0.5s;
+    transition: background 0.4s, color 0.2s, transform 0.4s;
     transform: scale(1.0);
-    background: #f0f0f0;
 }
 
 .sidebar-tab:hover {
+    background: #f8f8f8;
+    transform: scale(1.175);
+    cursor: pointer;
+}
+
+.sidebar-tab:active {
     background: #ffffff;
+    color: #808080;
     transform: scale(1.25);
     cursor: pointer;
+}
+
+.sidebar-tab-content {
+    margin: 10px;
+    padding: 14px;
+    font-weight: 500;
+    font-size: 18px;
 }
 
