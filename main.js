@@ -248,6 +248,58 @@ const markers = [
     },
 ];
 
+let currentSidebarTab = 'menu'
+
+// NOTE(Minh): 'tab' can be:
+//      + "menu"
+//      + "images"
+//      + "reviews"
+function changeSidebarTabContent(tab) {
+    const sidebarTabContent = document.getElementById("sidebar-tab-content")
+
+    console.log(tab)
+
+    const sidebarMenuTab = document.getElementById("sidebar-menu-tab")
+    const sidebarImagesTab = document.getElementById("sidebar-images-tab")
+    const sidebarReviewsTab = document.getElementById("sidebar-reviews-tab")
+
+    sidebarMenuTab.className = 'sidebar-tab'
+    sidebarImagesTab.className = 'sidebar-tab'
+    sidebarReviewsTab.className = 'sidebar-tab'
+
+    sidebarMenuTab.style.scale = 1.0
+    sidebarImagesTab.style.scale = 1.0
+    sidebarReviewsTab.style.scale = 1.0
+
+    sidebarMenuTab.style.color = '#101010'
+    sidebarImagesTab.style.color = '#101010'
+    sidebarReviewsTab.style.color = '#101010'
+
+    sidebarMenuTab.style.backgroundColor = '#e8e8e8'
+    sidebarImagesTab.style.backgroundColor = '#e8e8e8'
+    sidebarReviewsTab.style.backgroundColor = '#e8e8e8'
+
+    let selectedTab = undefined
+
+    if (tab == "menu") {
+        selectedTab = sidebarMenuTab
+        sidebarTabContent.textContent = "menu"
+    }
+    else if (tab == "images") {
+        selectedTab = sidebarImagesTab
+        sidebarTabContent.textContent = "images"
+    }
+    else if (tab == "reviews") {
+        selectedTab = sidebarReviewsTab
+        sidebarTabContent.textContent = "reviews"
+    }
+
+    selectedTab.className = 'sidebar-tab-selected'
+    selectedTab.style.scale = '1.15'
+    selectedTab.style.color = '#f0f0f0'
+    selectedTab.style.backgroundColor = '#a0b8c0'
+}
+
 markers.forEach(function(marker) {
     const element = document.createElement('img')
     const container = document.createElement('div')
@@ -293,14 +345,16 @@ markers.forEach(function(marker) {
             sidebarOpened = true
         }
 
-        sidebarName = document.getElementById("sidebar-name")
+        const sidebarName = document.getElementById("sidebar-name")
         sidebarName.textContent = marker.tooltipText
 
-        sidebarDist = document.getElementById("sidebar-dist")
+        const sidebarDist = document.getElementById("sidebar-dist")
         sidebarDist.textContent = '~ ' + marker.dormDistanceMeters + 'm'
 
-        sidebarImg = document.getElementById("sidebar-img")
+        const sidebarImg = document.getElementById("sidebar-img")
         sidebarImg.src = marker.thumbnailSrc
+
+        changeSidebarTabContent(currentSidebarTab)
 
         mapAreaRect = mapArea.getBoundingClientRect()
 
@@ -320,6 +374,29 @@ sidebarClose.addEventListener('click', function(event) {
     }
 
     sidebarOpened = false
+})
+
+const sidebarMenuTab = document.getElementById("sidebar-menu-tab")
+const sidebarImagesTab = document.getElementById("sidebar-images-tab")
+const sidebarReviewsTab = document.getElementById("sidebar-reviews-tab")
+
+console.log(sidebarMenuTab)
+console.log(sidebarImagesTab)
+console.log(sidebarReviewsTab)
+
+sidebarMenuTab.addEventListener('click', function(event) {
+    currentSidebarTab = "menu"
+    changeSidebarTabContent(currentSidebarTab)
+})
+
+sidebarImagesTab.addEventListener('click', function(event) {
+    currentSidebarTab = "images"
+    changeSidebarTabContent(currentSidebarTab)
+})
+
+sidebarReviewsTab.addEventListener('click', function(event) {
+    currentSidebarTab = "reviews"
+    changeSidebarTabContent(currentSidebarTab)
 })
 
 ///////////////////////////////////////////////////////////

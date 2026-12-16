@@ -85,11 +85,11 @@ body {
     flex-direction: row;
     position: absolute;
     padding: 5px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 10px;
     font-weight: 600;
-    background-color: #808080e0;
-    color: #ffffffff;
+    background-color: #a0b8c0f0;
+    color: #ffffff;
     opacity: 0.0;
     transform: translate3d(0px, 0px, 0px);
     transition: background-color 0.4s, color 0.4s, opacity 0.4s;
@@ -151,6 +151,7 @@ body {
 }
 
 .sidebar-container {
+    margin: 8px;
     padding: 16px;
     overflow-y: scroll;
 }
@@ -207,24 +208,38 @@ body {
     font-weight: 500;
     font-size: 18px;
     flex-grow: 1;
+    border-radius: 12px;
     margin: 10px;
     padding: 14px;
     user-select: none;
-    transition: background 0.4s, color 0.2s, transform 0.4s;
+    transition: background 0.4s, color 0.2s, scale 0.5s, transform 0.4s;
     transform: scale(1.0);
 }
 
 .sidebar-tab:hover {
     background: #f8f8f8;
-    transform: scale(1.175);
+    transform: scale(1.15);
     cursor: pointer;
 }
 
 .sidebar-tab:active {
     background: #ffffff;
     color: #808080;
-    transform: scale(1.25);
+    transform: scale(1.2);
     cursor: pointer;
+}
+
+.sidebar-tab-selected {
+    text-align: center;
+    font-weight: 500;
+    font-size: 18px;
+    flex-grow: 1;
+    border-radius: 12px;
+    margin: 10px;
+    padding: 14px;
+    user-select: none;
+    transition: background 0.4s, color 0.2s, scale 0.5s, transform 0.4s;
+    transform: scale(1.0);
 }
 
 .sidebar-tab-content {
