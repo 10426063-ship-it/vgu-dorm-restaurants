@@ -257,8 +257,6 @@ let currentSidebarTab = 'menu'
 function changeSidebarTabContent(tab) {
     const sidebarTabContent = document.getElementById("sidebar-tab-content")
 
-    console.log(tab)
-
     const sidebarMenuTab = document.getElementById("sidebar-menu-tab")
     const sidebarImagesTab = document.getElementById("sidebar-images-tab")
     const sidebarReviewsTab = document.getElementById("sidebar-reviews-tab")
@@ -379,10 +377,6 @@ sidebarClose.addEventListener('click', function(event) {
 const sidebarMenuTab = document.getElementById("sidebar-menu-tab")
 const sidebarImagesTab = document.getElementById("sidebar-images-tab")
 const sidebarReviewsTab = document.getElementById("sidebar-reviews-tab")
-
-console.log(sidebarMenuTab)
-console.log(sidebarImagesTab)
-console.log(sidebarReviewsTab)
 
 sidebarMenuTab.addEventListener('click', function(event) {
     currentSidebarTab = "menu"
