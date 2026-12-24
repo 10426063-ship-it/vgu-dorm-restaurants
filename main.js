@@ -117,6 +117,11 @@ const markers = [
         dormDistanceMeters: 130,
         left: '24.75%',
         bottom: '65%',
+        menu:
+        [
+            {name: 'Cơm Trứng', price: 30000},
+            {name: 'Cơm Gà Chiên', price: 35000},
+        ],
     },
 
     {
@@ -125,6 +130,14 @@ const markers = [
         dormDistanceMeters: 134,
         left: '24.5%',
         bottom: '66.25%',
+        menu:
+        [
+            {name: 'Hamburger Bò', price: 22000},
+            {name: 'Hamburger Gà', price: 20000},
+            {name: 'Bánh Mì Chảo 30K', price: 30000},
+            {name: 'Bánh Mì Chảo 35K', price: 35000},
+            {name: 'Sữa Đậu Nành', price: 9000},
+        ],
     },
 
     {
@@ -133,6 +146,9 @@ const markers = [
         dormDistanceMeters: 198,
         left: '23%',
         bottom: '72%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -141,6 +157,9 @@ const markers = [
         dormDistanceMeters: 193,
         left: '23.25%',
         bottom: '70.75%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -149,6 +168,9 @@ const markers = [
         dormDistanceMeters: 165,
         left: '23.75%',
         bottom: '69%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -157,6 +179,9 @@ const markers = [
         dormDistanceMeters: 159,
         left: '24.15%',
         bottom: '67.5%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -165,6 +190,9 @@ const markers = [
         dormDistanceMeters: 163,
         left: '25.75%',
         bottom: '61%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -173,6 +201,9 @@ const markers = [
         dormDistanceMeters: 263,
         left: '19%',
         bottom: '58.65%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -181,6 +212,9 @@ const markers = [
         dormDistanceMeters: 297,
         left: '14%',
         bottom: '56.4%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -189,6 +223,9 @@ const markers = [
         dormDistanceMeters: 176,
         left: '26.2%',
         bottom: '59%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -197,6 +234,9 @@ const markers = [
         dormDistanceMeters: 84,
         left: '46.5%',
         bottom: '62%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -205,6 +245,9 @@ const markers = [
         dormDistanceMeters: 268,
         left: '19%',
         bottom: '71.5%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -213,6 +256,9 @@ const markers = [
         dormDistanceMeters: 267,
         left: '18.25%',
         bottom: '61.75%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -221,6 +267,9 @@ const markers = [
         dormDistanceMeters: 302,
         left: '27.75%',
         bottom: '52.25%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -229,6 +278,9 @@ const markers = [
         dormDistanceMeters: 312,
         left: '28.25%',
         bottom: '50.25%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -237,6 +289,9 @@ const markers = [
         dormDistanceMeters: 354,
         left: '29.75%',
         bottom: '44%',
+        menu:
+        [
+        ],
     },
 
     {
@@ -245,6 +300,9 @@ const markers = [
         thumbnailSrc: 'res/thumbnails/placeholder.jpg',
         left: '13.5%',
         bottom: '59.25%',
+        menu:
+        [
+        ],
     },
 ];
 
@@ -254,7 +312,7 @@ let currentSidebarTab = 'menu'
 //      + "menu"
 //      + "images"
 //      + "reviews"
-function changeSidebarTabContent(tab) {
+function changeSidebarTabContent(tab, marker) {
     const sidebarTabContent = document.getElementById("sidebar-tab-content")
 
     const sidebarMenuTab = document.getElementById("sidebar-menu-tab")
@@ -279,9 +337,31 @@ function changeSidebarTabContent(tab) {
 
     let selectedTab = undefined
 
+    // NOTE(Minh): Clear out sidebar content
+    sidebarTabContent.innerHTML = ''
+
+    console.log(marker)
+
     if (tab == "menu") {
         selectedTab = sidebarMenuTab
-        sidebarTabContent.textContent = "menu"
+
+        marker.menu.forEach(function(item) {
+            const itemNameDiv = document.createElement('div')
+            const itemPriceDiv = document.createElement('div')
+            const itemDiv = document.createElement('div')
+
+            itemNameDiv.className = 'menu-item-name'
+            itemPriceDiv.className = 'menu-item-name'
+            itemDiv.className = 'menu-item-container'
+
+            itemNameDiv.textContent = item.name
+            itemPriceDiv.textContent = item.price + ' VNĐ'
+
+            itemDiv.appendChild(itemNameDiv)
+            itemDiv.appendChild(itemPriceDiv)
+
+            sidebarTabContent.appendChild(itemDiv)
+        })
     }
     else if (tab == "images") {
         selectedTab = sidebarImagesTab
@@ -297,6 +377,8 @@ function changeSidebarTabContent(tab) {
     selectedTab.style.color = '#f0f0f0'
     selectedTab.style.backgroundColor = '#a0b8c0'
 }
+
+currentMarker = undefined
 
 markers.forEach(function(marker) {
     const element = document.createElement('img')
@@ -352,7 +434,9 @@ markers.forEach(function(marker) {
         const sidebarImg = document.getElementById("sidebar-img")
         sidebarImg.src = marker.thumbnailSrc
 
-        changeSidebarTabContent(currentSidebarTab)
+        currentMarker = marker
+
+        changeSidebarTabContent(currentSidebarTab, currentMarker)
 
         mapAreaRect = mapArea.getBoundingClientRect()
 
@@ -380,17 +464,17 @@ const sidebarReviewsTab = document.getElementById("sidebar-reviews-tab")
 
 sidebarMenuTab.addEventListener('click', function(event) {
     currentSidebarTab = "menu"
-    changeSidebarTabContent(currentSidebarTab)
+    changeSidebarTabContent(currentSidebarTab, currentMarker)
 })
 
 sidebarImagesTab.addEventListener('click', function(event) {
     currentSidebarTab = "images"
-    changeSidebarTabContent(currentSidebarTab)
+    changeSidebarTabContent(currentSidebarTab, currentMarker)
 })
 
 sidebarReviewsTab.addEventListener('click', function(event) {
     currentSidebarTab = "reviews"
-    changeSidebarTabContent(currentSidebarTab)
+    changeSidebarTabContent(currentSidebarTab, currentMarker)
 })
 
 ///////////////////////////////////////////////////////////
