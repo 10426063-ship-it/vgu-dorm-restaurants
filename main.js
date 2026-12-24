@@ -133,10 +133,21 @@ const markers = [
         menu:
         [
             {name: 'Hamburger Bò', price: 22000},
+            {name: 'Hamburger Tôm', price: 22000},
+            {name: 'Hamburger Heo', price: 18000},
             {name: 'Hamburger Gà', price: 20000},
+            {name: 'Hamburger Trứng', price: 15000},
+            {name: 'Hamburger Xúc Xích', price: 15000},
             {name: 'Bánh Mì Chảo 30K', price: 30000},
             {name: 'Bánh Mì Chảo 35K', price: 35000},
             {name: 'Sữa Đậu Nành', price: 9000},
+            {name: 'Thêm Nhân Bò', price: 14000},
+            {name: 'Thêm Nhân Heo', price: 10000},
+            {name: 'Thêm Nhân Gà', price: 12000},
+            {name: 'Thêm Nhân Tôm', price: 14000},
+            {name: 'Thêm Phô Mai', price: 6000},
+            {name: 'Thêm Xúc Xích', price: 5000},
+            {name: 'Thêm Trứng', price: 5000},
         ],
     },
 
