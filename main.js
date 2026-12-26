@@ -122,6 +122,10 @@ const markers = [
             {name: 'Cơm Trứng', price: 30000},
             {name: 'Cơm Gà Chiên', price: 35000},
         ],
+        images:
+        [
+            'res/thumbnails/cafe_abo.jpg',
+        ],
     },
 
     {
@@ -149,6 +153,10 @@ const markers = [
             {name: 'Thêm Xúc Xích', price: 5000},
             {name: 'Thêm Trứng', price: 5000},
         ],
+        images:
+        [
+            'res/thumbnails/an_vat_abo.jpg',
+        ],
     },
 
     {
@@ -159,6 +167,10 @@ const markers = [
         bottom: '72%',
         menu:
         [
+        ],
+        images:
+        [
+            'res/thumbnails/placeholder.jpg',
         ],
     },
 
@@ -171,6 +183,10 @@ const markers = [
         menu:
         [
         ],
+        images:
+        [
+            'res/thumbnails/bun_rieu.jpg',
+        ],
     },
 
     {
@@ -181,6 +197,10 @@ const markers = [
         bottom: '69%',
         menu:
         [
+        ],
+        images:
+        [
+            'res/thumbnails/bun_bo_hue.jpg',
         ],
     },
 
@@ -193,6 +213,10 @@ const markers = [
         menu:
         [
         ],
+        images:
+        [
+            'res/thumbnails/chiu_chiu.jpg',
+        ],
     },
 
     {
@@ -203,6 +227,10 @@ const markers = [
         bottom: '61%',
         menu:
         [
+        ],
+        images:
+        [
+            'res/thumbnails/placeholder.jpg',
         ],
     },
 
@@ -215,6 +243,10 @@ const markers = [
         menu:
         [
         ],
+        images:
+        [
+            'res/thumbnails/com_ga_chien.jpg',
+        ],
     },
 
     {
@@ -225,6 +257,10 @@ const markers = [
         bottom: '56.4%',
         menu:
         [
+        ],
+        images:
+        [
+            'res/thumbnails/yum_house.jpg',
         ],
     },
 
@@ -237,6 +273,10 @@ const markers = [
         menu:
         [
         ],
+        images:
+        [
+            'res/thumbnails/placeholder.jpg',
+        ],
     },
 
     {
@@ -247,6 +287,10 @@ const markers = [
         bottom: '62%',
         menu:
         [
+        ],
+        images:
+        [
+            'res/thumbnails/vgu_canteen.jpg',
         ],
     },
 
@@ -259,6 +303,10 @@ const markers = [
         menu:
         [
         ],
+        images:
+        [
+            'res/thumbnails/placeholder.jpg',
+        ],
     },
 
     {
@@ -269,6 +317,10 @@ const markers = [
         bottom: '61.75%',
         menu:
         [
+        ],
+        images:
+        [
+            'res/thumbnails/placeholder.jpg',
         ],
     },
 
@@ -281,6 +333,10 @@ const markers = [
         menu:
         [
         ],
+        images:
+        [
+            'res/thumbnails/placeholder.jpg',
+        ],
     },
 
     {
@@ -291,6 +347,10 @@ const markers = [
         bottom: '50.25%',
         menu:
         [
+        ],
+        images:
+        [
+            'res/thumbnails/placeholder.jpg',
         ],
     },
 
@@ -303,16 +363,25 @@ const markers = [
         menu:
         [
         ],
+        images:
+        [
+            'res/thumbnails/bep_steak.jpg',
+            'res/thumbnails/placeholder.jpg',
+        ],
     },
 
     {
         tooltipText: 'Cafe Tuấn Kiệt',
-        dormDistanceMeters: 289,
         thumbnailSrc: 'res/thumbnails/placeholder.jpg',
+        dormDistanceMeters: 289,
         left: '13.5%',
         bottom: '59.25%',
         menu:
         [
+        ],
+        images:
+        [
+            'res/thumbnails/placeholder.jpg',
         ],
     },
 ];
@@ -351,10 +420,11 @@ function changeSidebarTabContent(tab, marker) {
     // NOTE(Minh): Clear out sidebar content
     sidebarTabContent.innerHTML = ''
 
-    console.log(marker)
-
     if (tab == "menu") {
         selectedTab = sidebarMenuTab
+
+        const contentDiv = document.createElement('div')
+        contentDiv.className = 'menu-content-container'
 
         marker.menu.forEach(function(item) {
             const itemNameDiv = document.createElement('div')
@@ -371,12 +441,50 @@ function changeSidebarTabContent(tab, marker) {
             itemDiv.appendChild(itemNameDiv)
             itemDiv.appendChild(itemPriceDiv)
 
-            sidebarTabContent.appendChild(itemDiv)
+            contentDiv.appendChild(itemDiv)
         })
+
+        sidebarTabContent.appendChild(contentDiv)
     }
     else if (tab == "images") {
         selectedTab = sidebarImagesTab
-        sidebarTabContent.textContent = "images"
+
+        const contentDiv = document.createElement('div')
+        contentDiv.className = 'image-content-container'
+
+        marker.images.forEach(function(imageSrc) {
+            const item = document.createElement('img')
+            const itemDiv = document.createElement('div')
+
+            item.className = 'image-item'
+            itemDiv.className = 'image-item-container'
+
+            item.draggable = 'false'
+            item.src = imageSrc
+
+            itemDiv.addEventListener('click', function(event) {
+                const imageViewerScreen = document.getElementById('image-viewer-screen')
+                const imageViewerImg = document.getElementById('image-viewer-img')
+
+                imageViewerImg.src = imageSrc
+
+                imageViewerScreen.style.visibility = 'visible';
+                imageViewerScreen.style.opacity = '1.0';
+
+                imageViewerScreen.addEventListener('click', function(event) {
+                    imageViewerScreen.style.opacity = '0.0';
+
+                    setTimeout(function() {
+                        imageViewerScreen.style.visibility = 'hidden';
+                    }, 200);
+                })
+            })
+
+            itemDiv.appendChild(item)
+            contentDiv.appendChild(itemDiv)
+        })
+
+        sidebarTabContent.appendChild(contentDiv)
     }
     else if (tab == "reviews") {
         selectedTab = sidebarReviewsTab
