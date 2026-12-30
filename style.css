@@ -409,9 +409,11 @@ body {
 .search-bar-input {
     user-select: none;
     font-size: 16px;
+    font-weight: 600;
     width: 400px;
     height: 60px;
     border-radius: 30px;
+    margin-bottom: 20px;
     border: #00000000;
     color: #000000;
     background: #f0f0f0;
@@ -436,5 +438,19 @@ body {
     border: #00000000;
     color: #000000;
     background: #f0f0f0;
+    scale: 1.0;
+    transition: background 0.2s, filter, 0.4s, scale 0.4s;
+}
+
+.search-suggestion:hover {
+    cursor: pointer;
+    scale: 1.05;
+    filter: drop-shadow(6px 6px 6px #888);
+    background: #e8e8e8;
+}
+
+.search-suggestion:active {
+    scale: 1.1;
+    background: #e0e0e0;
 }
 

@@ -579,7 +579,42 @@ function changeSidebarTabContent(tab, marker) {
 }
 
 currentMarker = undefined
-currentMarkerElement = undefined
+
+function doMarkerClick(marker) {
+    if (!sidebarOpened) {
+        sidebar.style.left = '1.25%'
+        sidebarOpened = true
+    }
+
+    const sidebarName = document.getElementById("sidebar-name")
+    sidebarName.textContent = marker.tooltipText
+
+    const sidebarDist = document.getElementById("sidebar-dist")
+    sidebarDist.textContent = '~ ' + marker.dormDistanceMeters + 'm'
+
+    const sidebarImg = document.getElementById("sidebar-img")
+    sidebarImg.src = marker.thumbnailSrc
+
+    currentMarker = marker
+
+    changeSidebarTabContent(currentSidebarTab, currentMarker)
+
+    mapAreaRect = mapArea.getBoundingClientRect()
+
+    element = document.getElementById("marker-element-" + marker.tooltipText)
+
+    elementRect = element.getBoundingClientRect()
+    elementCenterX = elementRect.left + 0.5*elementRect.width
+    elementCenterY = elementRect.top + 0.5*elementRect.height
+
+    centerX = mapAreaRect.left + 0.5*mapAreaRect.width
+    centerY = mapAreaRect.top + 0.5*mapAreaRect.height
+
+    mapTargetOffsetX += centerX - elementCenterX
+    mapTargetOffsetY += centerY - elementCenterY
+
+    requestAnimationFrame(updateAnimations)
+}
 
 markers.forEach(function(marker) {
     const element = document.createElement('img')
@@ -590,6 +625,7 @@ markers.forEach(function(marker) {
 
     element.className = 'marker-img'
     element.draggable = false
+    element.id = "marker-element-" + marker.tooltipText
     element.src = 'res/marker.svg'
 
     mapContainer.appendChild(container)
@@ -621,34 +657,7 @@ markers.forEach(function(marker) {
     })
 
     element.addEventListener("click", function(event) {
-        if (!sidebarOpened) {
-            sidebar.style.left = '1.25%'
-            sidebarOpened = true
-        }
-
-        const sidebarName = document.getElementById("sidebar-name")
-        sidebarName.textContent = marker.tooltipText
-
-        const sidebarDist = document.getElementById("sidebar-dist")
-        sidebarDist.textContent = '~ ' + marker.dormDistanceMeters + 'm'
-
-        const sidebarImg = document.getElementById("sidebar-img")
-        sidebarImg.src = marker.thumbnailSrc
-
-        currentMarker = marker
-        currentMarkerElement = element
-
-        changeSidebarTabContent(currentSidebarTab, currentMarker)
-
-        mapAreaRect = mapArea.getBoundingClientRect()
-
-        centerX = mapAreaRect.left + 0.5*mapAreaRect.width
-        centerY = mapAreaRect.top + 0.5*mapAreaRect.height
-
-        mapTargetOffsetX += centerX - event.clientX
-        mapTargetOffsetY += centerY - event.clientY
-
-        requestAnimationFrame(updateAnimations)
+        doMarkerClick(marker)
     })
 })
 
@@ -700,7 +709,7 @@ function updateAnimations(timestamp) {
 
     let shouldRequestMoreFrames = false
 
-    const timestep = 0.001 * (timestamp - start)
+    const timestep = Math.min(0.001 * (timestamp - start), 1/60.0)
     start = timestamp
 
     // ==========================================
@@ -885,6 +894,10 @@ function searchBarUpdate() {
         const element = document.createElement('div');
         element.className = 'search-suggestion';
         element.textContent = markers[actualIndex].tooltipText;
+
+        element.addEventListener('click', function() {
+            doMarkerClick(markers[actualIndex])
+        })
 
         container.appendChild(element)
     }
