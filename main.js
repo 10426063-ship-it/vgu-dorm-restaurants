@@ -38,6 +38,10 @@ function initializeState() {
 
     initialScreenCenterX = mapScreenCenterX
     initialScreenCenterY = mapScreenCenterY
+
+    // NOTE(Minh): Browser might remember previous session
+    // input on refresh. Update the search bar accordingly.
+    searchBarUpdate()
 }
 
 window.addEventListener('load', initializeState)
@@ -785,7 +789,7 @@ requestAnimationFrame(updateAnimations)
 // NOTE(Minh): Search bar
 ///////////////////////////////////////////////////////////
 
-function searchBarTyped() {
+function searchBarUpdate() {
     let inputString = searchBarInput.value
 
     // NOTE(Minh): Reference:
@@ -837,8 +841,60 @@ function searchBarTyped() {
         // NOTE(Minh): Number of characters matched is score
 
         markerScores[index] = count
+    }
 
-        console.log(markerScores)
+    // NOTE(Minh): Build sorted list of markers based on score.
+    // TODO(Minh): Better sorting algorithm?
+
+    let sortedMarkerIndices = []
+
+    for (let index = 0; index < markers.length; index++) {
+        sortedMarkerIndices.push(index)
+    }
+
+    for (let indexA = 0; indexA < markers.length; indexA++) {
+        for (let indexB = indexA + 1; indexB < markers.length; indexB++) {
+            let actualIndexA = sortedMarkerIndices[indexA];
+            let actualIndexB = sortedMarkerIndices[indexB];
+
+            let scoreA = markerScores[actualIndexA];
+            let scoreB = markerScores[actualIndexB];
+
+            if (scoreA < scoreB) {
+                sortedMarkerIndices[indexA] = actualIndexB;
+                sortedMarkerIndices[indexB] = actualIndexA;
+            }
+        }
+    }
+
+    const container = document.getElementById('search-suggestion-container')
+    container.innerHTML = ''
+
+    for (let index = 0; index < markers.length; index++) {
+        let actualIndex = sortedMarkerIndices[index];
+        let score = markerScores[actualIndex];
+
+        if (score == 0) {
+            continue;
+        }
+
+        if (index == 5) { // NOTE(Minh): Only show top 5
+            break;
+        }
+
+        const element = document.createElement('div');
+        element.className = 'search-suggestion';
+        element.textContent = markers[actualIndex].tooltipText;
+
+        container.appendChild(element)
     }
 }
+
+searchBarInput.addEventListener('keydown', function(event) {
+    searchBarUpdate()
+})
+
+searchBarInput.addEventListener('keyup', function(event) {
+    searchBarUpdate()
+})
 

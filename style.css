@@ -398,15 +398,16 @@ body {
 }
 
 .search-bar-container {
+    display: flex;
+    flex-direction: column;
     position: absolute;
     z-index: 2;
-    top: 0;
-    right: 0;
+    top: 32px;
+    right: 32px;
 }
 
 .search-bar-input {
     user-select: none;
-    justify-content: center;
     font-size: 16px;
     width: 400px;
     height: 60px;
@@ -414,8 +415,26 @@ body {
     border: #00000000;
     color: #000000;
     background: #f0f0f0;
-    margin: 24px;
     padding: 16px;
     filter: drop-shadow(4px 4px 4px #888);
+}
+
+.search-suggestion-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-suggestion {
+    user-select: none;
+    font-size: 14px;
+    width: 400px;
+    height: 50px;
+    border-radius: 25px;
+    padding: 16px;
+    margin-top: 8px;
+    filter: drop-shadow(4px 4px 4px #888);
+    border: #00000000;
+    color: #000000;
+    background: #f0f0f0;
 }
 
