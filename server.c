@@ -18,6 +18,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <netinet/in.h>
+#include <arpa/inet.h>
 #include <fcntl.h>
 
 // ========================================================
@@ -292,25 +293,25 @@ int main(int ArgCount, char* Args[])
     if (SetSockOptResult != 0)
         LogErrorAndExit("Failed to set socket option SO_REUSEADDR.");
 
-    // NOTE(Minh): Setup SocketAddress so that server is bound to
-    // 127.0.0.1:8080 (localhost:8080).
-
-    // NOTE(Minh): IP Address and their hex equivalent in little-endian
-    //      127.0.0.1 = 0x7f000001 (little-endian)
+    // NOTE(Minh): Setup IP address to bind socket to
 
     struct sockaddr_in SocketAddress =
     {
         .sin_family = AF_INET,
         .sin_port   = htons(8080),
-        .sin_addr   = {.s_addr = ntohl(0x7f000001)},
+        .sin_addr   = ntohl(0x7f000001), // NOTE(Minh): 127.0.0.1, IP address for localhost
     };
+
+    // NOTE(Minh): Bind socket to the address we just figured out
 
     s32 BindResult = bind(SocketFD, (struct sockaddr*)&SocketAddress, sizeof(SocketAddress));
 
     if (BindResult != 0)
+    {
         LogErrorAndExit("Failed to bind socket to server address.");
+    }
 
-    LogInfo("Socket bound to 127.0.0.1:8080 (localhost:8080).");
+    LogInfo("Socket bound to 127.0.0.1:8080.");
 
     s32 Backlog = 10; 
     s32 ListenResult = listen(SocketFD, Backlog);

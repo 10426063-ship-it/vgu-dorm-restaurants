@@ -4,6 +4,7 @@ const mapArea = document.getElementById("map-area")
 const tooltip = document.getElementById("tooltip")
 const sidebar = document.getElementById("sidebar")
 const sidebarClose = document.getElementById("sidebar-close")
+const searchBarInput = document.getElementById("search-bar-input")
 
 ///////////////////////////////////////////////////////////
 // NOTE(Minh): Map
@@ -126,6 +127,10 @@ const markers = [
         [
             'res/thumbnails/cafe_abo.jpg',
         ],
+        reviews:
+        [
+            {name: 'Phan Cong Minh', comment: 'Good food and drinks.'}
+        ],
     },
 
     {
@@ -157,6 +162,10 @@ const markers = [
         [
             'res/thumbnails/an_vat_abo.jpg',
         ],
+        reviews:
+        [
+            {name: 'Phan Cong Minh', comment: 'Good hamburgers, especially the chicken hamburger. The soy milk is decent, and the Bánh Mì Chảo are pretty good.'},
+        ],
     },
 
     {
@@ -171,6 +180,9 @@ const markers = [
         images:
         [
             'res/thumbnails/placeholder.jpg',
+        ],
+        reviews:
+        [
         ],
     },
 
@@ -187,6 +199,9 @@ const markers = [
         [
             'res/thumbnails/bun_rieu.jpg',
         ],
+        reviews:
+        [
+        ],
     },
 
     {
@@ -201,6 +216,9 @@ const markers = [
         images:
         [
             'res/thumbnails/bun_bo_hue.jpg',
+        ],
+        reviews:
+        [
         ],
     },
 
@@ -217,6 +235,9 @@ const markers = [
         [
             'res/thumbnails/chiu_chiu.jpg',
         ],
+        reviews:
+        [
+        ],
     },
 
     {
@@ -232,10 +253,13 @@ const markers = [
         [
             'res/thumbnails/placeholder.jpg',
         ],
+        reviews:
+        [
+        ],
     },
 
     {
-        tooltipText: 'Cơm Gà Chiên',
+        tooltipText: 'Cơm Lâm Phát',
         thumbnailSrc: 'res/thumbnails/com_ga_chien.jpg',
         dormDistanceMeters: 263,
         left: '19%',
@@ -246,6 +270,10 @@ const markers = [
         images:
         [
             'res/thumbnails/com_ga_chien.jpg',
+        ],
+        reviews:
+        [
+            {name: 'Phan Cong Minh', comment: 'This place has good rice with fried/grilled chicken. The free chicken broth (?) is a great bonus.'},
         ],
     },
 
@@ -262,6 +290,9 @@ const markers = [
         [
             'res/thumbnails/yum_house.jpg',
         ],
+        reviews:
+        [
+        ],
     },
 
     {
@@ -276,6 +307,9 @@ const markers = [
         images:
         [
             'res/thumbnails/placeholder.jpg',
+        ],
+        reviews:
+        [
         ],
     },
 
@@ -292,6 +326,9 @@ const markers = [
         [
             'res/thumbnails/vgu_canteen.jpg',
         ],
+        reviews:
+        [
+        ],
     },
 
     {
@@ -306,6 +343,9 @@ const markers = [
         images:
         [
             'res/thumbnails/placeholder.jpg',
+        ],
+        reviews:
+        [
         ],
     },
 
@@ -322,6 +362,9 @@ const markers = [
         [
             'res/thumbnails/placeholder.jpg',
         ],
+        reviews:
+        [
+        ],
     },
 
     {
@@ -337,6 +380,9 @@ const markers = [
         [
             'res/thumbnails/placeholder.jpg',
         ],
+        reviews:
+        [
+        ],
     },
 
     {
@@ -351,6 +397,9 @@ const markers = [
         images:
         [
             'res/thumbnails/placeholder.jpg',
+        ],
+        reviews:
+        [
         ],
     },
 
@@ -368,6 +417,9 @@ const markers = [
             'res/thumbnails/bep_steak.jpg',
             'res/thumbnails/placeholder.jpg',
         ],
+        reviews:
+        [
+        ],
     },
 
     {
@@ -382,6 +434,9 @@ const markers = [
         images:
         [
             'res/thumbnails/placeholder.jpg',
+        ],
+        reviews:
+        [
         ],
     },
 ];
@@ -488,7 +543,29 @@ function changeSidebarTabContent(tab, marker) {
     }
     else if (tab == "reviews") {
         selectedTab = sidebarReviewsTab
-        sidebarTabContent.textContent = "reviews"
+
+        const contentDiv = document.createElement('div')
+        contentDiv.className = 'review-content-container'
+
+        marker.reviews.forEach(function(review) {
+            const itemName = document.createElement('div')
+            const itemComment = document.createElement('div')
+            const itemDiv = document.createElement('div')
+
+            itemName.className = 'review-item-name'
+            itemComment.className = 'review-item-comment'
+            itemDiv.className = 'review-item-container'
+
+            itemName.textContent = review.name
+            itemComment.textContent = review.comment
+
+            itemDiv.appendChild(itemName)
+            itemDiv.appendChild(itemComment)
+
+            contentDiv.appendChild(itemDiv)
+        })
+
+        sidebarTabContent.appendChild(contentDiv)
     }
 
     selectedTab.className = 'sidebar-tab-selected'
@@ -498,6 +575,7 @@ function changeSidebarTabContent(tab, marker) {
 }
 
 currentMarker = undefined
+currentMarkerElement = undefined
 
 markers.forEach(function(marker) {
     const element = document.createElement('img')
@@ -554,6 +632,7 @@ markers.forEach(function(marker) {
         sidebarImg.src = marker.thumbnailSrc
 
         currentMarker = marker
+        currentMarkerElement = element
 
         changeSidebarTabContent(currentSidebarTab, currentMarker)
 
@@ -701,4 +780,65 @@ function updateAnimations(timestamp) {
 }
 
 requestAnimationFrame(updateAnimations)
+
+///////////////////////////////////////////////////////////
+// NOTE(Minh): Search bar
+///////////////////////////////////////////////////////////
+
+function searchBarTyped() {
+    let inputString = searchBarInput.value
+
+    // NOTE(Minh): Reference:
+    // https://stackoverflow.com/questions/286921/efficiently-replace-all-accented-characters-in-a-string
+
+    // NOTE(Minh): Remove all accent marks
+
+    inputString = inputString.normalize('NFD').replace(/[\u0300-\u036f]/g, "")
+
+    // NOTE(Minh): Convert everything to lowercase
+
+    inputString = inputString.toLowerCase()
+
+    // NOTE(Minh): Create array containing marker scores. The marker whose name
+    // has the closest match with the inputString will be assigned a higher score
+    // than the others.
+
+    let markerScores = []
+
+    markers.forEach(function(marker) {
+        markerScores.push(0)
+    })
+
+    for (let index = 0; index < markers.length; index++) {
+        let marker = markers[index];
+        let name = marker.tooltipText; // NOTE(Minh): This is dumb
+
+        // NOTE(Minh): Normalize marker name
+
+        name = name.normalize('NFD').replace(/[\u0300-\u036f]/g, "")
+        name = name.toLowerCase()
+
+        // NOTE(Minh): Count number of characters matched
+
+        let count = 0
+
+        for (let charIndex = 0; charIndex < inputString.length; charIndex++) {
+            if (charIndex >= name.length) {
+                break;
+            }
+
+            if (name[charIndex] != inputString[charIndex]) {
+                break;
+            }
+
+            count++;
+        }
+
+        // NOTE(Minh): Number of characters matched is score
+
+        markerScores[index] = count
+
+        console.log(markerScores)
+    }
+}
 
