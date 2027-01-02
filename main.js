@@ -124,15 +124,25 @@ const markers = [
         bottom: '65%',
         menu:
         [
+            {name: 'Xôi Mặn', price: 20000},
+            {name: 'Xôi Mặn Đặc Biệt', price: 25000},
             {name: 'Cơm Trứng', price: 30000},
             {name: 'Cơm Gà Chiên', price: 35000},
+            {name: 'Cà Phê Sữa Đá', price: 19000},
+            {name: 'Bặc Xỉu', price: 22000},
         ],
         images:
         [
             'res/thumbnails/cafe_abo.jpg',
+            'res/thumbnails/mi_xao_trung.jpg',
+            'res/thumbnails/dog.jpg',
+            'res/thumbnails/xoi_man1.jpg',
+            'res/thumbnails/xoi_man2.jpg',
         ],
         reviews:
         [
+            {name: 'Alice', comment: 'The coffee was decent, and the mì xào trứng was very good.'},
+            {name: 'Bob', comment: 'cute dog'},
             {name: 'Phan Cong Minh', comment: 'Good food and drinks.'}
         ],
     },
@@ -165,6 +175,7 @@ const markers = [
         images:
         [
             'res/thumbnails/an_vat_abo.jpg',
+            'res/thumbnails/abo_fast_food.jpg',
         ],
         reviews:
         [
@@ -183,7 +194,6 @@ const markers = [
         ],
         images:
         [
-            'res/thumbnails/placeholder.jpg',
         ],
         reviews:
         [
@@ -220,6 +230,7 @@ const markers = [
         images:
         [
             'res/thumbnails/bun_bo_hue.jpg',
+            'res/thumbnails/bun_bo_nam.jpg',
         ],
         reviews:
         [
@@ -255,7 +266,6 @@ const markers = [
         ],
         images:
         [
-            'res/thumbnails/placeholder.jpg',
         ],
         reviews:
         [
@@ -282,8 +292,8 @@ const markers = [
     },
 
     {
-        tooltipText: 'Cơm Carry',
-        thumbnailSrc: 'res/thumbnails/yum_house.jpg',
+        tooltipText: 'Yum House',
+        thumbnailSrc: 'res/thumbnails/yum_house_open.jpg',
         dormDistanceMeters: 297,
         left: '14%',
         bottom: '56.4%',
@@ -292,6 +302,8 @@ const markers = [
         ],
         images:
         [
+            'res/thumbnails/yum_house_open.jpg',
+            'res/thumbnails/com_carry_ga.jpg',
             'res/thumbnails/yum_house.jpg',
         ],
         reviews:
@@ -310,7 +322,6 @@ const markers = [
         ],
         images:
         [
-            'res/thumbnails/placeholder.jpg',
         ],
         reviews:
         [
@@ -346,7 +357,6 @@ const markers = [
         ],
         images:
         [
-            'res/thumbnails/placeholder.jpg',
         ],
         reviews:
         [
@@ -364,7 +374,6 @@ const markers = [
         ],
         images:
         [
-            'res/thumbnails/placeholder.jpg',
         ],
         reviews:
         [
@@ -382,7 +391,6 @@ const markers = [
         ],
         images:
         [
-            'res/thumbnails/placeholder.jpg',
         ],
         reviews:
         [
@@ -400,7 +408,6 @@ const markers = [
         ],
         images:
         [
-            'res/thumbnails/placeholder.jpg',
         ],
         reviews:
         [
@@ -419,7 +426,6 @@ const markers = [
         images:
         [
             'res/thumbnails/bep_steak.jpg',
-            'res/thumbnails/placeholder.jpg',
         ],
         reviews:
         [
@@ -437,12 +443,38 @@ const markers = [
         ],
         images:
         [
-            'res/thumbnails/placeholder.jpg',
         ],
         reviews:
         [
         ],
     },
+
+    {
+        tooltipText: 'Ẩm Thực Trung Hoa',
+        thumbnailSrc: 'res/thumbnails/am_thuc_trung_hoa.jpg',
+        dormDistanceMeters: 302,
+        left: '30.5%',
+        bottom: '42%',
+        menu:
+        [
+            {name: 'Mì Xào', price: 35000},
+            {name: 'Mì Xào Trứng', price: 40000},
+            {name: 'Cơm Chiên Dương Châu', price: 35000},
+            {name: 'Cơm Chiên Dương Châu Trứng', price: 40000},
+            {name: 'Cơm Chiên Dưa Bò', price: 35000},
+            {name: 'Cơm Chiên Dưa Bò Trứng', price: 35000},
+            {name: 'Mì Chiên Giòn', price: 35000},
+            {name: 'Phở Xào Triều Tiên', price: 35000},
+        ],
+        images:
+        [
+            'res/thumbnails/am_thuc_trung_hoa.jpg',
+        ],
+        reviews:
+        [
+        ],
+    },
+
 ];
 
 let currentSidebarTab = 'menu'
